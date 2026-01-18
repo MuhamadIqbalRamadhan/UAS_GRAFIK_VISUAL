@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Pertanian</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-success mb-4">
+  <div class="container">
+    <span class="navbar-brand">🌾 Dashboard Pertanian</span>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="alert alert-success text-center">
+    Visualisasi Produksi dan Luas Panen Tanaman Padi
+  </div>
+
+  <!-- ====== GRAFIK ====== -->
+  <div class="row g-4">
+
+    <!-- Grafik 1 -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h6 class="card-title">Produksi Padi per Tahun</h6>
+          <svg id="chart1" width="280" height="200"></svg>
+          <p class="text-muted small mt-2">
+            Total hasil produksi padi (ton) pada setiap tahun.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafik 2 -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h6 class="card-title">Tren Produksi Padi</h6>
+          <svg id="chart2" width="280" height="200"></svg>
+          <p class="text-muted small mt-2">
+            Perubahan hasil produksi padi dari tahun ke tahun.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafik 3 -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h6 class="card-title">Distribusi Produksi Padi</h6>
+          <svg id="chart3" width="280" height="200"></svg>
+          <p class="text-muted small mt-2">
+            Persentase kontribusi produksi padi tiap tahun.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafik 4 -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h6 class="card-title">Luas Panen per Desa</h6>
+          <svg id="chart4" width="280" height="200"></svg>
+          <p class="text-muted small mt-2">
+            Proporsi luas lahan panen padi (hektar) di setiap desa.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafik 5 -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h6 class="card-title">Perbandingan Luas Panen Desa</h6>
+          <svg id="chart5" width="280" height="200"></svg>
+          <p class="text-muted small mt-2">
+            Perbandingan luas panen padi antar desa.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grafik 6 -->
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <h6 class="card-title">Produksi Padi Tahunan</h6>
+          <svg id="chart6" width="280" height="200"></svg>
+          <p class="text-muted small mt-2">
+            Perkembangan akumulasi produksi padi dari tahun ke tahun.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====== TABEL ====== -->
+  <div class="card mt-5 shadow-sm">
+    <div class="card-header bg-success text-white">
+      Data Detail Produksi Padi
+    </div>
+    <div class="card-body">
+      <table class="table table-bordered table-striped">
+        <thead class="table-success">
+          <tr>
+            <th>Nama Petani</th>
+            <th>Desa</th>
+            <th>Tahun</th>
+            <th>Hasil Panen (Ton)</th>
+            <th>Luas Panen (Ha)</th>
+          </tr>
+        </thead>
+        <tbody id="data-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script src="/js/chart.js"></script>
+</body>
+</html>
